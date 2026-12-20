@@ -24,6 +24,21 @@ button, input, select { font: inherit; }
 .select-wrap { position: relative; }
 .select-wrap::after { content: "⌃\A⌄"; white-space: pre; position: absolute; right: 12px; top: 8px; color: #a7b3c2; line-height: 8px; font-size: 11px; pointer-events: none; }
 .field select { appearance: none; padding: 0 30px 0 14px; cursor: pointer; }
+.language-menu { position: relative; font-size: 13px; font-weight: 400; }
+.language-menu summary { height: 40px; padding: 0 30px 0 14px; display: flex; align-items: center; border: 1px solid #485668; border-radius: 7px; color: #e4e9f1; background: #2a3749; cursor: pointer; list-style: none; }
+.language-menu summary::-webkit-details-marker { display: none; }
+.language-menu summary::after { content: "⌃\A⌄"; white-space: pre; position: absolute; right: 12px; top: 8px; color: #a7b3c2; line-height: 8px; font-size: 11px; }
+.language-menu summary:focus-visible, .language-options button:focus-visible { outline: 2px solid #b7c5d6; outline-offset: -2px; }
+#language-selected, .language-options button { display: flex; align-items: center; gap: 7px; }
+.language-options { position: absolute; z-index: 3; top: calc(100% + 4px); left: 0; right: 0; padding: 4px; border: 1px solid #485668; border-radius: 7px; background: #2a3749; box-shadow: 0 4px 10px #10182766; }
+.language-options button { width: 100%; padding: 8px 10px; border: 0; border-radius: 4px; color: #e4e9f1; background: transparent; text-align: left; cursor: pointer; }
+.language-options button:hover, .language-options button[aria-current="true"] { background: #405066; }
+.flag { position: relative; display: inline-block; flex: none; width: 20px; height: 13px; overflow: hidden; border-radius: 1px; }
+.flag-bg { background: linear-gradient(to bottom, #fff 0 33.33%, #00966e 33.33% 66.66%, #d62612 66.66%); }
+.flag-en { background: repeating-linear-gradient(to bottom, #b22234 0 1px, #fff 1px 2px); }
+.flag-en::before { content: ""; position: absolute; inset: 0 auto auto 0; width: 9px; height: 7px; background: radial-gradient(circle, #fff 25%, transparent 30%) 0 0 / 3px 3px, #3c3b6e; }
+.flag-es { background: linear-gradient(to bottom, #aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%); }
+.flag-es::before { content: ""; position: absolute; top: 4px; left: 6px; width: 3px; height: 5px; background: #b03a2e; border-radius: 0 0 1px 1px; }
 .money-input { position: relative; }
 .money-input .currency-symbol { position: absolute; top: 12px; left: 15px; color: #758395; font-size: 13px; font-weight: 400; }
 .money-input input { padding: 0 12px 0 29px; }

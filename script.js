@@ -173,5 +173,28 @@ function update() {
   drawChart(months, totals, t);
 }
 
+const languageMenu = $('language-menu');
+languageMenu.querySelectorAll('[data-language]').forEach(button => {
+  button.addEventListener('click', () => {
+    $('language').value = button.dataset.language;
+    $('language-selected').replaceChildren(...Array.from(button.childNodes, node => node.cloneNode(true)));
+    languageMenu.querySelectorAll('[data-language]').forEach(option => {
+      if (option === button) option.setAttribute('aria-current', 'true');
+      else option.removeAttribute('aria-current');
+    });
+    languageMenu.open = false;
+    languageMenu.querySelector('summary').focus();
+    update();
+  });
+});
+document.addEventListener('click', event => {
+  if (!languageMenu.contains(event.target)) languageMenu.open = false;
+});
+languageMenu.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && languageMenu.open) {
+    languageMenu.open = false;
+    languageMenu.querySelector('summary').focus();
+  }
+});
 elements.forEach(id => $(id).addEventListener('input', update));
 update();

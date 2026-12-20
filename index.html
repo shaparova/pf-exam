@@ -16,10 +16,18 @@
       </div>
 
       <section class="panel controls" aria-label="Campaign settings" data-i18n-aria="settings">
-        <label class="field">
-          <span data-i18n="language">Language</span>
-          <span class="select-wrap"><select id="language"><option value="en">🇺🇸 English</option><option value="bg" selected>🇧🇬 Български</option><option value="es">🇪🇸 Español</option></select></span>
-        </label>
+        <div class="field">
+          <span id="language-label" data-i18n="language">Език</span>
+          <input id="language" type="hidden" value="bg">
+          <details class="language-menu" id="language-menu">
+            <summary aria-labelledby="language-label language-selected"><span id="language-selected"><span class="flag flag-bg" aria-hidden="true"></span><span>Български</span></span></summary>
+            <div class="language-options">
+              <button type="button" data-language="en" lang="en"><span class="flag flag-en" aria-hidden="true"></span>English</button>
+              <button type="button" data-language="bg" lang="bg" aria-current="true"><span class="flag flag-bg" aria-hidden="true"></span>Български</button>
+              <button type="button" data-language="es" lang="es"><span class="flag flag-es" aria-hidden="true"></span>Español</button>
+            </div>
+          </details>
+        </div>
         <label class="field">
           <span data-i18n="currency">Currency</span>
           <span class="select-wrap"><select id="currency"><option value="USD" data-i18n="usd">$ US Dollar</option><option value="EUR" data-i18n="eur">€ Euro</option><option value="BGN" data-i18n="bgn">лв Bulgarian Lev</option><option value="GBP" data-i18n="gbp">£ British Pound</option></select></span>
