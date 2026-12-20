@@ -89,8 +89,13 @@ function drawChart(months, totals, t) {
         tooltip.append(div);
       }
       tooltip.hidden = false;
-      tooltip.style.left = `${Math.min(70, (x + width * fraction * .5) / 475 * 100)}%`;
-      tooltip.style.top = `${Math.min(78, (top + row / 2) / 360 * 100)}%`;
+      const point = chart.createSVGPoint();
+      point.x = x + width * fraction * .5;
+      point.y = top + row / 2;
+      const screenPoint = point.matrixTransform(chart.getScreenCTM());
+      const bounds = chart.parentElement.getBoundingClientRect();
+      tooltip.style.left = `${Math.max(0, Math.min(screenPoint.x - bounds.left, bounds.width - tooltip.offsetWidth))}px`;
+      tooltip.style.top = `${Math.max(0, Math.min(screenPoint.y - bounds.top, bounds.height - tooltip.offsetHeight))}px`;
     };
     group.addEventListener('mouseenter', show);
     group.addEventListener('focus', show);
