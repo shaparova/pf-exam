@@ -2,7 +2,7 @@ const translations = {
   en: {
     settings: 'Campaign settings', forecast: 'Campaign forecast', rates: 'Response rates',
     language: 'Language', currency: 'Currency', start: 'Campaign Start', end: 'Campaign End',
-    usd: '$ US Dollar', eur: '€ Euro', bgn: 'лв Bulgarian Lev', gbp: '£ British Pound',
+    usd: '$ US Dollar', eur: '€ Euro', gbp: '£ British Pound',
     revenue: 'Total Revenue', order: 'Avg. Order Value', prospects: 'Prospects', leads: 'Leads',
     customers: 'Customers', leadRate: 'Lead Response Rate', prospectRate: 'Prospect Response Rate',
     month: 'Month', months: 'Months', people: 'people', chartTitle: 'Cumulative forecast by month',
@@ -15,7 +15,7 @@ const translations = {
   bg: {
     settings: 'Настройки на кампанията', forecast: 'Прогноза за кампанията', rates: 'Процент на отговорите',
     language: 'Език', currency: 'Валута', start: 'Начало на кампанията', end: 'Край на кампанията',
-    usd: '$ Щатски долар', eur: '€ Евро', bgn: 'лв Български лев', gbp: '£ Британска лира',
+    usd: '$ Щатски долар', eur: '€ Евро', gbp: '£ Британска лира',
     revenue: 'Общ оборот', order: 'Средна стойност на поръчката', prospects: 'Контакти', leads: 'Потенциални клиенти',
     customers: 'Клиенти', leadRate: 'Процент отговори от потенциални клиенти', prospectRate: 'Процент отговори от контакти',
     month: 'Месец', months: 'Месеци', people: 'души', chartTitle: 'Прогноза по месеци с натрупване',
@@ -28,7 +28,7 @@ const translations = {
   es: {
     settings: 'Configuración de la campaña', forecast: 'Previsión de la campaña', rates: 'Tasas de respuesta',
     language: 'Idioma', currency: 'Moneda', start: 'Inicio de la campaña', end: 'Fin de la campaña',
-    usd: '$ Dólar estadounidense', eur: '€ Euro', bgn: 'лв Lev búlgaro', gbp: '£ Libra esterlina',
+    usd: '$ Dólar estadounidense', eur: '€ Euro', gbp: '£ Libra esterlina',
     revenue: 'Ingresos totales', order: 'Valor medio del pedido', prospects: 'Contactos', leads: 'Clientes potenciales',
     customers: 'Clientes', leadRate: 'Tasa de respuesta de clientes potenciales', prospectRate: 'Tasa de respuesta de contactos',
     month: 'Mes', months: 'Meses', people: 'personas', chartTitle: 'Previsión acumulada por mes',
@@ -43,7 +43,7 @@ const translations = {
 const $ = id => document.getElementById(id);
 const elements = ['language', 'currency', 'start', 'end', 'revenue', 'order', 'lead-rate', 'prospect-rate'];
 const svgNS = 'http://www.w3.org/2000/svg';
-const symbols = { USD: '$', EUR: '€', BGN: 'лв', GBP: '£' };
+const symbols = { USD: '$', EUR: '€', GBP: '£' };
 
 function svgElement(name, attributes, text) {
   const node = document.createElementNS(svgNS, name);
