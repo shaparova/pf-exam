@@ -9,7 +9,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: radial-gradient(ellipse at 42% 70%, #1b2839 0, #151f30 58%, #111b2b 100%); }
 button, input, select { font: inherit; }
-.app { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 21px; padding: 27px 17px 13px 10px; min-height: 100vh; min-height: 100dvh; }
+.app { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 21px; padding: 27px clamp(14px, calc(25vw - 175px), 180px) 13px; min-height: 100vh; min-height: 100dvh; }
 .sidebar { display: flex; flex-direction: column; min-width: 0; }
 .brand { display: flex; align-items: center; gap: 6px; height: 33px; margin: 0 0 19px 1px; color: #d5dce7; font-size: 30px; letter-spacing: -.8px; white-space: nowrap; }
 .brand strong { color: #617185; font-weight: 750; }
