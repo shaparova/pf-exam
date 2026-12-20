@@ -2,6 +2,7 @@ const translations = {
   en: {
     settings: 'Campaign settings', forecast: 'Campaign forecast', rates: 'Response rates',
     language: 'Language', currency: 'Currency', start: 'Campaign Start', end: 'Campaign End',
+    usd: '$ US Dollar', eur: '€ Euro', bgn: 'лв Bulgarian Lev', gbp: '£ British Pound',
     revenue: 'Total Revenue', order: 'Avg. Order Value', prospects: 'Prospects', leads: 'Leads',
     customers: 'Customers', leadRate: 'Lead Response Rate', prospectRate: 'Prospect Response Rate',
     month: 'Month', months: 'Months', people: 'people', chartTitle: 'Cumulative forecast by month',
@@ -14,6 +15,7 @@ const translations = {
   bg: {
     settings: 'Настройки на кампанията', forecast: 'Прогноза за кампанията', rates: 'Процент на отговорите',
     language: 'Език', currency: 'Валута', start: 'Начало на кампанията', end: 'Край на кампанията',
+    usd: '$ Щатски долар', eur: '€ Евро', bgn: 'лв Български лев', gbp: '£ Британска лира',
     revenue: 'Общ оборот', order: 'Средна стойност на поръчката', prospects: 'Контакти', leads: 'Потенциални клиенти',
     customers: 'Клиенти', leadRate: 'Процент отговори от потенциални клиенти', prospectRate: 'Процент отговори от контакти',
     month: 'Месец', months: 'Месеци', people: 'души', chartTitle: 'Прогноза по месеци с натрупване',
@@ -22,6 +24,19 @@ const translations = {
     invalidRates: 'Процентите на отговорите трябва да са по-големи от нула.',
     tooLong: 'Изберете кампания с продължителност до 120 месеца.',
     tooLarge: 'Прогнозата е твърде голяма за изчисление. Въведете по-малки стойности.'
+  },
+  es: {
+    settings: 'Configuración de la campaña', forecast: 'Previsión de la campaña', rates: 'Tasas de respuesta',
+    language: 'Idioma', currency: 'Moneda', start: 'Inicio de la campaña', end: 'Fin de la campaña',
+    usd: '$ Dólar estadounidense', eur: '€ Euro', bgn: 'лв Lev búlgaro', gbp: '£ Libra esterlina',
+    revenue: 'Ingresos totales', order: 'Valor medio del pedido', prospects: 'Contactos', leads: 'Clientes potenciales',
+    customers: 'Clientes', leadRate: 'Tasa de respuesta de clientes potenciales', prospectRate: 'Tasa de respuesta de contactos',
+    month: 'Mes', months: 'Meses', people: 'personas', chartTitle: 'Previsión acumulada por mes',
+    invalidNumbers: 'Introduce ingresos no negativos y un valor del pedido mayor que cero.',
+    invalidDates: 'Elige una fecha de fin posterior a la fecha de inicio.',
+    invalidRates: 'Las tasas de respuesta deben ser mayores que cero para calcular una previsión.',
+    tooLong: 'Elige una campaña de no más de 120 meses.',
+    tooLarge: 'La previsión es demasiado grande para calcularla. Introduce valores menores.'
   }
 };
 
@@ -59,7 +74,7 @@ function drawChart(months, totals, t) {
   for (let value = 0; value <= max; value += step) {
     const position = x + value / max * width;
     chart.append(svgElement('line', { x1: position, x2: position, y1: y, y2: y + height, class: 'chart-grid' }));
-    chart.append(svgElement('text', { x: position, y: 344, 'text-anchor': 'middle', class: 'chart-axis' }, `${new Intl.NumberFormat().format(value)} ${t.people}`));
+    chart.append(svgElement('text', { x: position, y: 344, 'text-anchor': 'middle', class: 'chart-axis' }, `${new Intl.NumberFormat($('language').value === 'es' ? 'es-ES' : undefined).format(value)} ${t.people}`));
   }
   chart.append(svgElement('text', { x: 10, y: 172, transform: 'rotate(-90 10 172)', 'text-anchor': 'middle', class: 'chart-axis' }, t.months));
   const row = height / months;
@@ -147,7 +162,7 @@ function update() {
   }
 
   const totals = { customers, leads, prospects };
-  const format = new Intl.NumberFormat(lang === 'bg' ? 'bg-BG' : 'en-US', { maximumFractionDigits: 0 });
+  const format = new Intl.NumberFormat({ en: 'en-US', bg: 'bg-BG', es: 'es-ES' }[lang], { maximumFractionDigits: 0 });
   for (const key of ['prospects', 'leads', 'customers']) {
     $(`${key}-value`).textContent = format.format(Math.round(totals[key]));
     const percentage = key === 'prospects' ? 100 : key === 'leads' ? prospectRate : leadRate * prospectRate / 100;
